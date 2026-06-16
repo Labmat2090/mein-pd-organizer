@@ -226,7 +226,7 @@ export default function SettingsPage() {
               Import
               <input
                 type="file"
-                accept=".json"
+                accept=".json,.txt,application/json,text/plain"
                 onChange={handleImport}
                 className="hidden"
               />
