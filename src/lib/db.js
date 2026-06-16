@@ -117,8 +117,9 @@ export async function getTimeEntry(entryDate) {
  */
 export async function getMonthEntries(year, month) {
   // Create date range for the month
-  const startDate = new Date(year, month - 1, 1).toISOString().split('T')[0];
-  const endDate = new Date(year, month, 0).toISOString().split('T')[0];
+  const startDate = `${year}-${String(month).padStart(2, '0')}-01`;
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const endDate = `${year}-${String(month).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`;
   
   return await db.timeEntries
     .where('entryDate')
