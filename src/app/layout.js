@@ -4,6 +4,7 @@ import { DM_Sans, Playfair_Display } from 'next/font/google'
 import '../styles/globals.css'
 import { useState, useEffect } from 'react'
 import { Moon, Sun, BookOpen } from 'lucide-react'
+import MovingNotice from '../components/MovingNotice'
 
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', weight: ['600', '700'] })
@@ -73,6 +74,8 @@ export default function RootLayout({ children }) {
               </div>
             </div>
           </header>
+
+          <MovingNotice />
 
           {/* Main */}
           <main className="flex-1">
